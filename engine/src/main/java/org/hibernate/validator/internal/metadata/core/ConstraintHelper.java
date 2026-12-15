@@ -69,6 +69,7 @@ import static org.hibernate.validator.internal.metadata.core.BuiltinConstraint.O
 import static org.hibernate.validator.internal.metadata.core.BuiltinConstraint.ORG_HIBERNATE_VALIDATOR_CONSTRAINTS_RANGE;
 import static org.hibernate.validator.internal.metadata.core.BuiltinConstraint.ORG_HIBERNATE_VALIDATOR_CONSTRAINTS_RU_INN;
 import static org.hibernate.validator.internal.metadata.core.BuiltinConstraint.ORG_HIBERNATE_VALIDATOR_CONSTRAINTS_SCRIPT_ASSERT;
+import static org.hibernate.validator.internal.metadata.core.BuiltinConstraint.ORG_HIBERNATE_VALIDATOR_CONSTRAINTS_SEM_VER;
 import static org.hibernate.validator.internal.metadata.core.BuiltinConstraint.ORG_HIBERNATE_VALIDATOR_CONSTRAINTS_STARTS_WITH;
 import static org.hibernate.validator.internal.metadata.core.BuiltinConstraint.ORG_HIBERNATE_VALIDATOR_CONSTRAINTS_TIME_DURATION_MAX;
 import static org.hibernate.validator.internal.metadata.core.BuiltinConstraint.ORG_HIBERNATE_VALIDATOR_CONSTRAINTS_TIME_DURATION_MIN;
@@ -158,6 +159,7 @@ import org.hibernate.validator.constraints.PasswordStrength;
 import org.hibernate.validator.constraints.Port;
 import org.hibernate.validator.constraints.Range;
 import org.hibernate.validator.constraints.ScriptAssert;
+import org.hibernate.validator.constraints.SemVer;
 import org.hibernate.validator.constraints.StartsWith;
 import org.hibernate.validator.constraints.Trimmed;
 import org.hibernate.validator.constraints.URL;
@@ -434,6 +436,7 @@ import org.hibernate.validator.internal.constraintvalidators.hv.RangeValidatorFo
 import org.hibernate.validator.internal.constraintvalidators.hv.RangeValidatorForNumber;
 import org.hibernate.validator.internal.constraintvalidators.hv.RangeValidatorForShort;
 import org.hibernate.validator.internal.constraintvalidators.hv.ScriptAssertValidator;
+import org.hibernate.validator.internal.constraintvalidators.hv.SemVerValidator;
 import org.hibernate.validator.internal.constraintvalidators.hv.StartsWithValidator;
 import org.hibernate.validator.internal.constraintvalidators.hv.TrimmedValidator;
 import org.hibernate.validator.internal.constraintvalidators.hv.URLValidator;
@@ -1051,6 +1054,9 @@ public abstract class ConstraintHelper {
 					PasswordStrengthValidatorForCharSequence.class,
 					PasswordStrengthValidatorForCharArray.class
 			) );
+		}
+		if ( enabledBuiltinConstraints.contains( ORG_HIBERNATE_VALIDATOR_CONSTRAINTS_SEM_VER ) ) {
+			putBuiltinConstraint( tmpConstraints, SemVer.class, SemVerValidator.class );
 		}
 		if ( enabledBuiltinConstraints.contains( ORG_HIBERNATE_VALIDATOR_CONSTRAINTS_ALPHABETIC ) ) {
 			putBuiltinConstraint( tmpConstraints, Alphabetic.class, AlphabeticValidator.class );
